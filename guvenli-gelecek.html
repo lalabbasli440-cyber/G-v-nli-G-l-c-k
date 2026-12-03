@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güvənli Gələcək</title>
+<style>
+:root{--c:#2f6f73;--c2:#e9a23b;--bg:#f6f9f9;--t:#1f2d2e;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t)}
+h1,h2,h3{margin:.3em 0}button{cursor:pointer;font:inherit}
+.hidden{display:none!important}
+/* auth */
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2f6f73,#8fc5c0);padding:16px}
+.box{background:#fff;border-radius:16px;padding:28px;width:100%;max-width:400px;box-shadow:0 10px 30px #0003}
+.box h1{color:var(--c);text-align:center}.box p.sub{text-align:center;color:#666;margin-top:0}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs button{flex:1;padding:10px;border:0;border-radius:8px;background:#e3eded}
+.tabs button.on{background:var(--c);color:#fff}
+input{width:100%;padding:10px;margin:6px 0;border:1px solid #bcd;border-radius:8px;font:inherit}
+.btn{width:100%;padding:11px;border:0;border-radius:8px;background:var(--c2);color:#fff;font-weight:600;margin-top:8px}
+.link{background:none;border:0;color:var(--c);text-decoration:underline;margin-top:8px;display:block;width:100%}
+.msg{font-size:.9em;margin:6px 0;color:#c0392b}.msg.ok{color:#1e8449}
+.rules{font-size:.8em;color:#666;margin:2px 0 6px}
+/* app */
+header{background:var(--c);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:#fff;padding:8px 10px;border-radius:6px}
+nav button.on,nav button:hover{background:#ffffff33}
+.hero{min-height:340px;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:#cfe7e4;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .txt{position:relative;background:#ffffffa6;padding:24px 32px;border-radius:14px;max-width:640px;margin:16px}
+main{max-width:1000px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 2px 8px #0001}
+.card h3{color:var(--c)}ul{padding-left:20px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid #e3eded;text-align:left}th{background:var(--c);color:#fff}
+.wrap{overflow-x:auto}
+.sw{display:flex;gap:12px}.av{width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.slot{display:inline-block;background:#e3eded;border-radius:14px;padding:3px 10px;margin:2px;font-size:.9em;border:0}
+.slot.sel{background:var(--c2);color:#fff}
+/* chat */
+#chatlog{height:320px;overflow:auto;background:#fff;border-radius:10px;padding:12px;border:1px solid #cde}
+.m{margin:6px 0;padding:8px 12px;border-radius:12px;max-width:80%}.m.u{background:var(--c);color:#fff;margin-left:auto}.m.b{background:#e3eded}
+.chatrow{display:flex;gap:8px;margin-top:8px}.chatrow .btn{width:auto;margin:0;padding:0 18px}
+footer{background:#1f2d2e;color:#fff;text-align:center;padding:20px;margin-top:30px}
+footer a{color:#fff;margin:0 10px;text-decoration:none;background:#ffffff22;padding:7px 14px;border-radius:20px;display:inline-block;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- GİRİŞ / QEYDİYYAT -->
+<section id="auth">
+<div class="box">
+  <h1>Güvənli Gələcək</h1><p class="sub">Himayədar ailə portalı</p>
+  <div id="authMain">
+    <div class="tabs"><button id="tL" class="on" onclick="tab('L')">Giriş et</button><button id="tR" onclick="tab('R')">Qeydiyyatdan keç</button></div>
+    <form id="fL" onsubmit="return login(event)">
+      <input id="lName" placeholder="Ad və soyad" required>
+      <input id="lPass" type="password" placeholder="Şifrə" required>
+      <div class="msg" id="lMsg"></div>
+      <button class="btn">Daxil ol</button>
+      <button type="button" class="link" onclick="showForgot()">Parolu unutdum</button>
+    </form>
+    <form id="fR" class="hidden" onsubmit="return register(event)">
+      <input id="rName" placeholder="Ad və soyad" required>
+      <input id="rPhone" type="tel" placeholder="Əlaqə nömrəsi (+994...)" required>
+      <input id="rMail" type="email" placeholder="E-poçt" required>
+      <input id="rPass" type="password" placeholder="Şifrə" required>
+      <div class="rules">Minimum 8 simvol: kiçik hərf, böyük hərf, rəqəm və xüsusi simvol (!@#$...)</div>
+      <div class="msg" id="rMsg"></div>
+      <button class="btn">Qeydiyyatdan keç</button>
+    </form>
+  </div>
+  <div id="forgot" class="hidden">
+    <h3>Parolun bərpası</h3>
+    <div id="fStep1"><input id="fId" placeholder="E-poçt və ya telefon nömrəsi">
+      <button class="btn" onclick="sendCode()">Kod göndər</button></div>
+    <div id="fStep2" class="hidden"><input id="fCode" placeholder="6 rəqəmli kod">
+      <input id="fNew" type="password" placeholder="Yeni şifrə">
+      <button class="btn" onclick="resetPass()">Şifrəni dəyiş</button></div>
+    <div class="msg" id="fMsg"></div>
+    <button class="link" onclick="backAuth()">← Geri</button>
+  </div>
+</div>
+</section>
+
+<!-- ƏSAS PORTAL -->
+<div id="app" class="hidden">
+<header>
+  <strong style="font-size:1.2em">🏡 Güvənli Gələcək</strong>
+  <nav id="nav"></nav>
+  <span><span id="who"></span> <button onclick="logout()" style="background:#fff;border:0;border-radius:6px;padding:6px 10px">Çıxış</button></span>
+</header>
+
+<div id="p-home" class="page">
+  <div class="hero">
+    <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="800" height="340" fill="#cfe7e4"/><circle cx="650" cy="70" r="40" fill="#f6d27a"/>
+      <rect y="270" width="800" height="70" fill="#9ccf9a"/>
+      <!-- ana -->
+      <circle cx="330" cy="140" r="26" fill="#e8b48c"/><path d="M300 170h60l20 110h-100z" fill="#d46a8a"/>
+      <!-- ata -->
+      <circle cx="470" cy="135" r="28" fill="#e0a77e"/><path d="M432 166h76l10 114h-96z" fill="#3f6fa5"/>
+      <!-- övlad -->
+      <circle cx="400" cy="210" r="20" fill="#f0c19c"/><path d="M380 230h40l8 50h-56z" fill="#e9a23b"/>
+      <!-- qucaq -->
+      <path d="M345 190q55 40 110 0" stroke="#d46a8a" stroke-width="16" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="txt"><h1>Hər uşağın sevgi dolu ailəyə haqqı var</h1>
+      <p>Himayədar ailə olmaq istəyirsiniz? Məlumat alın, sənədləri öyrənin, sosial işçi ilə görüş təyin edin — hamısı onlayn.</p></div>
+  </div>
+  <main><div class="grid" id="homeCards"></div></main>
+</div>
+
+<div id="p-act" class="page hidden"><main>
+  <h2>Fəaliyyət</h2>
+  <div class="tabs" style="max-width:420px"><button id="aA" class="on" onclick="actTab('A')">Övladlığa götürmə</button><button id="aH" onclick="actTab('H')">Himayədar ailə</button></div>
+  <div id="actA" class="card">
+    <h3>Övladlığa götürmə</h3>
+    <p>Övladlığa götürmə zamanı uşaq övladlığa götürənlərin hüquqi övladına çevrilir. Ata-ana ilə bütün hüquq və vəzifələr (miras, ailə adı, qayğı) yaranır və bu qərarı yalnız məhkəmə verir.</p>
+    <ul><li>Müddət: daimi, uşaq 18 yaşınadək və sonrakı hüquqi əlaqə qalır</li><li>Qərarı verən: məhkəmə</li><li>Uşağın bioloji ailəsi ilə hüquqi əlaqə kəsilir</li><li>Qeyd: uşaq adətən uzunmüddətli ailəyə ehtiyacı olan və valideyn himayəsindən məhrum olan uşaqdır</li></ul>
+  </div>
+  <div id="actH" class="card hidden">
+    <h3>Himayədar ailə</h3>
+    <p>Himayədar ailə uşağı müvəqqəti və ya uzunmüddətli olaraq öz ailəsində böyüdür, lakin uşaq hüquqi cəhətdən ailənin övladı olmur. Dövlət təşkilatları ilə əməkdaşlıq edilir.</p>
+    <ul><li>Müddət: müvəqqəti (uşaq öz ailəsinə qayıda bilər) və ya uzunmüddətli</li><li>Qərarı verən: müvafiq icra/qəyyumluq və himayə orqanı</li><li>Uşaq hüquqi cəhətdən bioloji ailəsinin üzvü qalır</li><li>Ailəyə dövlət dəstəyi və sosial işçi nəzarəti göstərilir</li></ul>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Əsas fərqlər</h3><div class="wrap"><table>
+    <tr><th>Meyar</th><th>Övladlığa götürmə</th><th>Himayədar ailə</th></tr>
+    <tr><td>Hüquqi status</td><td>Hüquqi övlad</td><td>Himayə altında uşaq</td></tr>
+    <tr><td>Müddət</td><td>Daimi</td><td>Müvəqqəti / uzunmüddətli</td></tr>
+    <tr><td>Bioloji ailə ilə əlaqə</td><td>Hüquqi olaraq kəsilir</td><td>Qorunub saxlana bilər</td></tr>
+    <tr><td>Qərar</td><td>Məhkəmə</td><td>Qəyyumluq və himayə orqanı</td></tr></table></div>
+    <p style="font-size:.85em;color:#666">Məlumat ümumi xarakterlidir. Dəqiq şərtlər üçün sosial işçi ilə məsləhətləşin.</p></div>
+</main></div>
+
+<div id="p-docs" class="page hidden"><main>
+  <h2>Sənədlər</h2>
+  <p style="color:#666">Azərbaycan qanunvericiliyinə uyğun tələb olunan əsas sənədlər (yekun siyahı üçün sosial işçi ilə dəqiqləşdirin).</p>
+  <div class="grid">
+    <div class="card"><h3>Övladlığa götürmə</h3><ul>
+      <li>Yazılı ərizə</li><li>Şəxsiyyət vəsiqəsinin surəti</li><li>Ailə tərkibi və yaşayış yeri haqqında arayış</li>
+      <li>İş yerindən arayış və gəlir barədə məlumat</li><li>Tibbi rəy (sağlamlıq arayışı)</li><li>Məhkumluğun olmaması barədə arayış</li>
+      <li>Evlilik haqqında şəhadətnamə (evlidirsə)</li><li>Yaşayış şəraitinin yoxlanması aktı</li><li>Ər/arvadın notarial razılığı (varsa)</li></ul></div>
+    <div class="card"><h3>Himayədar ailə</h3><ul>
+      <li>Himayəçi olmaq üçün ərizə</li><li>Şəxsiyyət vəsiqəsinin surəti</li><li>Ailə tərkibi haqqında arayış</li>
+      <li>Gəlir barədə arayış</li><li>Tibbi rəy (ailə üzvləri üçün)</li><li>Məhkumluğun olmaması barədə arayış</li>
+      <li>Yaşayış şəraiti haqqında akt</li><li>Hazırlıq kursunun tamamlanması barədə sənəd</li></ul></div>
+  </div>
+</main></div>
+
+<div id="p-sw" class="page hidden"><main>
+  <h2>Sosial işçilər</h2><p style="color:#666">Profilə uyğun sosial işçi seçin.</p>
+  <div class="grid" id="swList"></div>
+</main></div>
+
+<div id="p-book" class="page hidden"><main>
+  <h2>Müraciət tarixləri</h2>
+  <p style="color:#666">Həftənin iş günləri üzrə sosial işçilərin qəbul saatları. Vaxt seçin və müraciət edin.</p>
+  <div class="wrap"><table id="schedule"></table></div>
+  <div class="card" style="margin-top:16px"><div id="bookInfo">Hələ vaxt seçilməyib.</div>
+    <button class="btn" style="max-width:260px" onclick="book()">Müraciəti təsdiqlə</button><div class="msg ok" id="bookMsg"></div></div>
+</main></div>
+
+<div id="p-about" class="page hidden"><main>
+  <h2>Haqqımızda</h2>
+  <div class="grid">
+    <div class="card"><h3>Portal haqqında</h3><p>“Güvənli Gələcək” himayədar ailə olmaq istəyən şəxslərə məlumat vermək, qeydiyyat və müraciəti onlayn şəkildə asanlaşdırmaq üçün yaradılıb. Portal <strong>3 ildir</strong> fəaliyyət göstərir.</p><p><strong>Təsisçi:</strong> Abbaslı Lalə</p></div>
+    <div class="card"><h3>Görüşlər</h3><ul><li><strong>Onlayn:</strong> Zoom və Microsoft Teams (link müraciətdən sonra göndərilir)</li><li><strong>Əyani:</strong> Bakı şəhəri, ofisimizdə (ünvan təsdiqdən sonra bildirilir)</li><li>Görüşün müddəti: təxminən 1–1,5 saat</li></ul></div>
+    <div class="card"><h3>İş saatları</h3><ul><li>Bazar ertəsi – Cümə: 09:00 – 18:00</li><li>Şənbə, Bazar: istirahət</li></ul></div>
+  </div>
+</main></div>
+
+<div id="p-contact" class="page hidden"><main>
+  <h2>Əlaqə</h2>
+  <div class="card"><ul style="list-style:none;padding:0;line-height:2">
+    <li>📞 Qaynar xətt: <strong>+994 12 000 00 00</strong></li>
+    <li>✉️ E-poçt: <strong>info@guvenligelecek.az</strong></li>
+    <li>📍 Ünvan: Bakı şəhəri (nümunə ünvan)</li>
+    <li>🕘 İş saatları: B.e – Cümə, 09:00 – 18:00</li></ul></div>
+</main></div>
+
+<div id="p-chat" class="page hidden"><main>
+  <h2>Süni intellekt köməkçisi</h2>
+  <div id="chatlog"><div class="m b">Salam! Himayədar ailə, övladlığa götürmə, sənədlər və görüşlər barədə sual verə bilərsiniz.</div></div>
+  <div class="chatrow"><input id="chatIn" placeholder="Sualınızı yazın..." onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">Göndər</button></div>
+</main></div>
+
+<footer>
+  <div>© Güvənli Gələcək</div>
+  <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
+</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const SW=[
+ {n:"Səbuhi Məmmədli",r:"Uşaq kəndləri və uşaq ailə müəssisələrində, həmçinin Bakı Biznes Universitetində cəmi 4 illik təcrübə. Himayədar ailələrin ilkin hazırlığı üzrə mütəxəssis.",d:{1:["14:00","17:00"],3:["14:00","17:00"],5:["14:00","17:00"]}},
+ {n:"Nərmin Hüseynova",r:"SOS Uşaq Kəndində 6 illik təcrübə. Övladlığa götürmə prosesi və uşaq psixologiyası üzrə məsləhətçi.",d:{2:["10:00","15:00"],4:["10:00","15:00"]}},
+ {n:"Elçin Quliyev",r:"Dövlət uşaq müəssisələrində 8 illik iş stajı. Sənədləşmə və hüquqi dəstək məsələləri üzrə mütəxəssis.",d:{1:["11:00","16:00"],2:["11:00","16:00"],4:["11:00"]}},
+ {n:"Aygün Əliyeva",r:"Ailə və uşaq hüquqları üzrə 5 illik təcrübə. Gənc ailələrlə və ilk dəfə müraciət edənlərlə işləyir.",d:{3:["09:30","13:00"],5:["09:30","13:00"]}},
+ {n:"Rauf Məmmədov",r:"Uşaq inkişafı mərkəzində 7 illik təcrübə. Himayədə olan uşaqların uyğunlaşması və ailə daxili münasibətlər üzrə dəstək.",d:{1:["15:00"],2:["15:00","17:00"],4:["15:00","17:00"],5:["12:00"]}}
+];
+const DAYS=["","Bazar ertəsi","Çərşənbə axşamı","Çərşənbə","Cümə axşamı","Cümə"];
+const NAV=[["home","Ana səhifə"],["act","Fəaliyyət"],["docs","Sənədlər"],["sw","Sosial işçilər"],["book","Müraciət tarixləri"],["about","Haqqımızda"],["contact","Əlaqə"],["chat","Çat bot"]];
+let users=[];try{users=JSON.parse(localStorage.getItem("gg_users")||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem("gg_users",JSON.stringify(users))}catch(e){}};
+let code=null,pick=null,me=null;
+
+function tab(t){$("fL").classList.toggle("hidden",t!=="L");$("fR").classList.toggle("hidden",t!=="R");$("tL").classList.toggle("on",t==="L");$("tR").classList.toggle("on",t==="R")}
+function strong(p){return p.length>=8&&/[a-zəıöüçşğ]/.test(p)&&/[A-ZƏİÖÜÇŞĞ]/.test(p)&&/\d/.test(p)&&/[^A-Za-z0-9əıöüçşğƏİÖÜÇŞĞ]/.test(p)}
+function register(e){e.preventDefault();const m=$("rMsg");m.className="msg";
+ const u={name:$("rName").value.trim(),phone:$("rPhone").value.trim(),mail:$("rMail").value.trim().toLowerCase(),pass:$("rPass").value};
+ if(!strong(u.pass)){m.textContent="Şifrə tələblərə uyğun deyil.";return false}
+ if(users.some(x=>x.name.toLowerCase()===u.name.toLowerCase())){m.textContent="Bu ad ilə artıq qeydiyyat var.";return false}
+ users.push(u);save();m.className="msg ok";m.textContent="Qeydiyyat uğurlu! İndi daxil ola bilərsiniz.";setTimeout(()=>tab("L"),900);return false}
+function login(e){e.preventDefault();
+ const u=users.find(x=>x.name.toLowerCase()===$("lName").value.trim().toLowerCase()&&x.pass===$("lPass").value);
+ if(!u){$("lMsg").textContent="Ad/soyad və ya şifrə yanlışdır.";return false}
+ me=u;$("auth").classList.add("hidden");$("app").classList.remove("hidden");$("who").textContent="👤 "+u.name;go("home");return false}
+function logout(){me=null;$("app").classList.add("hidden");$("auth").classList.remove("hidden");$("lPass").value=""}
+function showForgot(){$("authMain").classList.add("hidden");$("forgot").classList.remove("hidden")}
+function backAuth(){$("forgot").classList.add("hidden");$("authMain").classList.remove("hidden");$("fStep1").classList.remove("hidden");$("fStep2").classList.add("hidden");$("fMsg").textContent=""}
+function sendCode(){const id=$("fId").value.trim().toLowerCase(),m=$("fMsg");m.className="msg";
+ const u=users.find(x=>x.mail===id||x.phone===id);if(!u){m.textContent="Belə istifadəçi tapılmadı.";return}
+ code=String(Math.floor(100000+Math.random()*900000));window._fu=u;
+ /* REAL SİSTEMDƏ: kod serverdən SMS/e-poçt ilə göndərilməlidir */
+ m.className="msg ok";m.textContent="Kod göndərildi. (Demo kod: "+code+")";$("fStep1").classList.add("hidden");$("fStep2").classList.remove("hidden")}
+function resetPass(){const m=$("fMsg");m.className="msg";
+ if($("fCode").value!==code){m.textContent="Kod yanlışdır.";return}
+ if(!strong($("fNew").value)){m.textContent="Yeni şifrə tələblərə uyğun deyil.";return}
+ window._fu.pass=$("fNew").value;save();m.className="msg ok";m.textContent="Şifrə dəyişdirildi.";setTimeout(backAuth,1000)}
+
+function go(p){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$("p-"+p).classList.remove("hidden");
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));window.scrollTo(0,0)}
+$("nav").innerHTML=NAV.map(([k,t])=>`<button data-p="${k}" onclick="go('${k}')">${t}</button>`).join("");
+$("homeCards").innerHTML=NAV.slice(1,7).map(([k,t])=>`<div class="card"><h3>${t}</h3><button class="btn" onclick="go('${k}')">Aç</button></div>`).join("");
+function actTab(t){$("actA").classList.toggle("hidden",t!=="A");$("actH").classList.toggle("hidden",t!=="H");$("aA").classList.toggle("on",t==="A");$("aH").classList.toggle("on",t==="H")}
+
+$("swList").innerHTML=SW.map((s,i)=>`<div class="card"><div class="sw"><div class="av">${s.n.split(" ").map(x=>x[0]).join("")}</div><div><h3>${s.n}</h3><p>${s.r}</p></div></div><button class="btn" onclick="pickSW(${i})">Bu işçini seç</button></div>`).join("");
+function pickSW(i){go("book");$("bookInfo").textContent="Seçilmiş sosial işçi: "+SW[i].n+". Aşağıdan vaxt seçin."}
+$("schedule").innerHTML="<tr><th>Sosial işçi</th>"+[1,2,3,4,5].map(d=>`<th>${DAYS[d]}</th>`).join("")+"</tr>"+
+ SW.map((s,i)=>`<tr><td><strong>${s.n}</strong></td>`+[1,2,3,4,5].map(d=>`<td>${(s.d[d]||[]).map(h=>`<button class="slot" data-k="${i}-${d}-${h}" onclick="sel(this,${i},${d},'${h}')">${h}</button>`).join("")||"—"}</td>`).join("")+"</tr>").join("");
+function sel(b,i,d,h){document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");pick={i,d,h};
+ $("bookInfo").textContent=`Seçildi: ${SW[i].n} — ${DAYS[d]}, saat ${h}`;$("bookMsg").textContent=""}
+function book(){if(!pick){$("bookInfo").textContent="Əvvəlcə vaxt seçin.";return}
+ /* REAL SİSTEMDƏ: serverə göndərilməlidir */
+ $("bookMsg").textContent=`Müraciətiniz qəbul olundu: ${SW[pick.i].n}, ${DAYS[pick.d]}, ${pick.h}.`}
+
+/* Çat bot: demo qaydalar. Real AI üçün ask() daxilində öz backend API-nizi çağırın. */
+const KB=[
+ [/sənəd|arayış/,"Lazım olan sənədlər “Sənədlər” bölməsində siyahılanıb: ərizə, şəxsiyyət vəsiqəsi, ailə tərkibi, gəlir və tibbi arayışlar, məhkumluğun olmaması barədə arayış və s."],
+ [/fərq/,"Övladlığa götürmədə uşaq hüquqi övlad olur və qərarı məhkəmə verir; himayədə isə uşaq müvəqqəti və ya uzunmüddətli ailədə böyüyür, hüquqi statusu dəyişmir."],
+ [/görüş|müraciət|vaxt|saat/,"“Müraciət tarixləri” bölməsindən sosial işçini və uyğun saatı seçə bilərsiniz. Görüşlər Zoom/Teams və ya əyani keçirilir."],
+ [/əlaqə|telefon|email|e-poçt/,"Əlaqə: +994 12 000 00 00, info@guvenligelecek.az."],
+ [/himayə/,"Himayədar ailə uşağı müvəqqəti və ya uzunmüddətli öz evində böyüdür, dövlət dəstəyi və sosial işçi nəzarəti ilə."],
+ [/övladlığa/,"Övladlığa götürmə daimi hüquqi prosesdir, məhkəmə qərarı ilə uşaq ailənin hüquqi övladı olur."]
+];
+function ask(){const q=$("chatIn").value.trim();if(!q)return;const l=$("chatlog");
+ l.innerHTML+=`<div class="m u"></div>`;l.lastChild.textContent=q;$("chatIn").value="";
+ const a=(KB.find(([r])=>r.test(q.toLowerCase()))||[0,"Bu sual üçün sosial işçi ilə məsləhətləşməyi tövsiyə edirəm. “Müraciət tarixləri” bölməsindən görüş təyin edə bilərsiniz."])[1];
+ setTimeout(()=>{l.innerHTML+=`<div class="m b"></div>`;l.lastChild.textContent=a;l.scrollTop=l.scrollHeight},400)}
+</script>
+</body>
+</html>
